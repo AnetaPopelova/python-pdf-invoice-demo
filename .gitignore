@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+
+# Virtuální prostředí
+venv/
+.venv/
+env/
+
+# Vygenerovaná studijní data (lze kdykoliv znovu vytvořit spuštěním skriptů)
+invoices/*.pdf
+output/*.csv
+
+# Editory / IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
