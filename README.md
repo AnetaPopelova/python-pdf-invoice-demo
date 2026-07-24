@@ -27,9 +27,15 @@ dvě navazující dovednosti práce s PDF v Pythonu:
 ```
 mini-ocr/
 ├── README.md
+├── LICENSE
 ├── requirements.txt
+├── requirements-dev.txt          # navíc pytest + pandas (testy, solutions/)
+├── .python-version
+├── conftest.py                   # umožňuje testům importovat kořenové skripty
 ├── generate_sample_invoices.py   # STUDIJNÍ příklad VYTVÁŘENÍ PDF (vzorové faktury)
 ├── extract_invoice_data.py       # STUDIJNÍ příklad EXTRAKCE dat z PDF faktur
+├── tests/                        # jednotkové testy (pytest) pro extrakci dat
+├── solutions/                    # referenční řešení k úkolům níže
 ├── invoices/                     # sem se ukládají PDF faktury (vstup)
 └── output/                       # sem se ukládají výsledky (faktury.csv)
 ```
@@ -42,6 +48,9 @@ Doporučujeme použít virtuální prostředí:
 python -m venv venv
 source venv/bin/activate      # na Windows: venv\Scripts\activate
 pip install -r requirements.txt
+
+# volitelně, pro spuštění testů a řešení úkolů (viz solutions/):
+pip install -r requirements-dev.txt
 ```
 
 ## Spuštění
@@ -102,9 +111,22 @@ Extrakce dat z PDF má typicky dva kroky:
 
    hledá text `"Datum vystaveni:"` a za ním datum ve formátu `DD.MM.RRRR`.
 
+## Testy
+
+Ve složce `tests/` je pár jednotkových testů (pytest) na parsovací logiku
+z `extract_invoice_data.py` — ukázka, jak si v Pythonu ověřit, že regulární
+výrazy fungují správně:
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
 ## Úkoly pro studenty (rozšíření)
 
-Až základní verzi pochopíte, zkuste si sami:
+Až základní verzi pochopíte, zkuste si sami (referenční řešení najdete
+ve složce [`solutions/`](solutions/README.md) — nakoukněte tam raději
+až po vlastním pokusu):
 
 1. **Přidejte DIČ/IČO** — do generátoru faktur přidejte řádek s IČO a
    napište regulární výraz, který ho z faktury vytáhne.
@@ -120,3 +142,8 @@ Až základní verzi pochopíte, zkuste si sami:
 6. **(Pokročilé) OCR** — zkuste fakturu vytisknout a naskenovat/vyfotit,
    uložit jako PDF/obrázek a zpracovat pomocí `pytesseract` místo
    `pdfplumber`.
+
+## Licence
+
+Tento studijní materiál je uvolněn pod licencí [MIT](LICENSE) — můžete
+ho volně používat, upravovat i šířit dál, včetně výuky.
